@@ -1,6 +1,6 @@
 {
   "name": "galactic-shrine/odyssey-admin",
-  "description": "Optional, read-only Odyssey TE plugin administration view; no public routes.",
+  "description": "Optional Odyssey TE plugin management UI, versioned JSON state, and guarded host integrations.",
   "type": "library",
   "license": "BSD-3-Clause",
   "require": {
