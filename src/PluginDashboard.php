@@ -7,7 +7,8 @@ use GalacticShrine\Odyssey\Plugin\PluginManager;
 /** Read-only admin view. Route registration and authorization belong to the host app. */
 final readonly class PluginDashboard
 {
-    /** Optional localization callback: fn(string $Key, string $Fallback): string. */
+    /** Optional localization callback: fn(string $Key, string $Fallback): string.
+     * @param list<\GalacticShrine\Odyssey\Plugin\PluginManifest>|null $Releases Trusted local release catalog. */
     public function __construct(private PluginManager $Plugins, private ?\Closure $Translator = null) {}
 
     public function Render(): string

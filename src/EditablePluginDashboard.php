@@ -12,7 +12,8 @@ use GalacticShrine\Odyssey\Plugin\PluginManager;
  */
 final readonly class EditablePluginDashboard
 {
-    /** Optional localization callback: fn(string $Key, string $Fallback): string. */
+    /** Optional localization callback: fn(string $Key, string $Fallback): string.
+     * @param list<\GalacticShrine\Odyssey\Plugin\PluginManifest>|null $Releases Trusted local release catalog. */
     public function __construct(private PluginManager $Plugins, private ?\Closure $Translator = null, private string $Locale = 'en') {}
 
     public function Render(string $PostPath, string $CsrfToken, int $Revision): string
