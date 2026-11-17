@@ -12,8 +12,10 @@ use GalacticShrine\Odyssey\Plugin\PluginManager;
  */
 final readonly class EditablePluginDashboard
 {
-    /** Optional localization callback: fn(string $Key, string $Fallback): string. */
-    public function __construct(private PluginManager $Plugins, private ?\Closure $Translator = null, private string $Locale = 'en') {}
+    /** Optional localization callback: fn(string $Key, string $Fallback): string.
+     * @param list<\GalacticShrine\Odyssey\Plugin\PluginManifest>|null $Releases Trusted local release catalog. */
+    public function __construct(private PluginManager $Plugins, private ?\Closure $Translator = null,
+        private string $Locale = 'en', private ?array $Releases = null) {}
 
     public function Render(string $PostPath, string $CsrfToken, int $Revision): string
     {
@@ -78,7 +80,9 @@ final readonly class EditablePluginDashboard
             . '</th><th>' . $this->Esc($this->Tr('admin.status', 'Status'))
             . '</th><th>' . $this->Esc($this->Tr('admin.dependencies', 'Dependencies'))
             . '</th><th>' . $this->Esc($this->Tr('admin.actions', 'Actions')) . '</th></tr></thead><tbody>'
-            . $Rows . '</tbody></table></main></body></html>';
+            . $Rows . '</tbody></table>'
+            . (new PluginUpdateView($this->Plugins, $this->Translator))->Render($this->Releases)
+            . '</main></body></html>';
     }
 
     private function Hidden(string $Name, string $Operation, string $Token, int $Revision): string
